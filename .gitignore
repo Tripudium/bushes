@@ -1,0 +1,7 @@
+.venv/
+.uv-cache/
+__pycache__/
+.DS_Store
+
+# Keep Luna's original reference photo on this computer.
+/luna.jpg

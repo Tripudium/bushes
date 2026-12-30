@@ -1,0 +1,4 @@
+Exploding Bushes
+The high-resolution squirrel PNG was made with the built-in image generation tool using a transparent background.
+
+One transparent PNG sprite for a 2D platform game. A cute red squirrel bounds to the right in a playful chase, paws outstretched, big bright eye, cream belly and huge curling russet tail sweeping up behind it. Side view, entire animal in frame, tightly centred. Chunky 32-pixel retro pixel art, crisp square pixels, dark plum outline, flat colours. No other characters, scenery, shadows or text.

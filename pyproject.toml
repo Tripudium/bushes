@@ -1,0 +1,9 @@
+[project]
+name = "exploding-bushes"
+version = "0.1.0"
+description = "Exploding Bushes, a 2D game for learning Python with Pygame Community Edition"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pygame-ce>=2.5.3,<3",
+]
