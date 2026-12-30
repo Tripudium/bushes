@@ -11,7 +11,7 @@ class Squirrel:
         self.running = False
         self.jump_centre = None
 
-    def update(self, dog_x, obstacle, obstacle_x, ball_x):
+    def update(self, dog_x, dog_speed, obstacle, obstacle_x, ball_x):
         if self.jump_centre is None:
             gap = self.x - dog_x
             shot_behind = ball_x is not None and dog_x < ball_x < self.x
@@ -28,8 +28,8 @@ class Squirrel:
                 self.radius = radius
                 self.peak = peak
 
-        # Run a little faster than Luna, even at her top speed.
-        self.x += 3.5
+        # Gain a little ground on Luna with every stride, even in mid-air.
+        self.x += dog_speed + 1.5
 
         # Remember where the jump started, even if the bush explodes.
         if self.jump_centre is not None:

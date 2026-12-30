@@ -9,7 +9,7 @@ from squirrel import Squirrel
 
 # Speeds are measured in pixels per frame. There are 60 frames per second.
 START_SPEED = 1.25
-TOP_SPEED = 3
+TOP_SPEED = 5
 ACCELERATION = 0.0007
 JUMP_SPEED = 2.5
 GRAVITY = 0.09
@@ -69,8 +69,8 @@ class Run:
             return
 
         self.x += self.speed
+        self.squirrel.update(self.x, self.speed, self.obstacle, self.obstacle_x, self.ball_x)
         self.speed = min(TOP_SPEED, self.speed + ACCELERATION)
-        self.squirrel.update(self.x, self.obstacle, self.obstacle_x, self.ball_x)
 
         # Gravity slows Luna down on the way up and pulls her back down.
         self.height += self.jump_speed
@@ -100,7 +100,11 @@ class Run:
             previous = (self.obstacle_x, self.obstacle)
             self.stars += 1
             self.ball_x = None
-            self.obstacle_x += random.randint(240, 285)
+            # At high speeds, give Luna time to land and react after a rock.
+            spacing = 240
+            if self.obstacle == "rock":
+                spacing = max(spacing, round(75 * self.speed))
+            self.obstacle_x += spacing + random.randint(0, 45)
             self.obstacle = self.next_obstacle()
             return previous
 

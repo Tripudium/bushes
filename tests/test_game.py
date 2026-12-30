@@ -1,5 +1,6 @@
 """Check the automatic runner without opening a window."""
 
+import math
 import unittest
 from unittest.mock import patch
 
@@ -48,12 +49,25 @@ class TestRun(unittest.TestCase):
         self.assertFalse(run.crashed)
         self.assertEqual(run.stars, 1)
 
+    def test_squirrel_accelerates_with_luna_even_during_jumps(self):
+        run = bushes.Run()
+        run.x = run.squirrel.x - 60
+        run.obstacle = "bush"
+        run.obstacle_x = run.squirrel.x + 60
+        for speed in (2, 5, 6):
+            run.speed = speed
+            old_x = run.squirrel.x
+            run.advance()
+            self.assertGreater(run.squirrel.height, 0)
+            self.assertAlmostEqual(run.squirrel.x - old_x, speed + 1.5)
+
     def test_endless_trail_is_playable_at_every_speed(self):
-        for spacing in (240, 285):
-            with self.subTest(spacing=spacing), patch("random.randint", return_value=spacing):
+        warmup = math.ceil((bushes.TOP_SPEED - bushes.START_SPEED) / bushes.ACCELERATION)
+        for extra in (0, 45):
+            with self.subTest(extra=extra), patch("random.randint", return_value=extra):
                 run = bushes.Run()
                 self.assertEqual(run.speed, bushes.START_SPEED)
-                for _ in range(5000):
+                for _ in range(warmup + 5000):
                     if run.show_hint():
                         if run.obstacle == "rock":
                             run.jump()
@@ -64,7 +78,9 @@ class TestRun(unittest.TestCase):
                     self.assertFalse(run.crashed)
                     self.assertGreaterEqual(run.speed, old_speed)
                     self.assertLessEqual(run.speed, bushes.TOP_SPEED)
-                    self.assertGreater(run.squirrel.x, run.x)
+                    lead = run.squirrel.x - run.x
+                    self.assertGreater(lead, 40)
+                    self.assertLess(lead, 210)
                 self.assertEqual(run.speed, bushes.TOP_SPEED)
                 self.assertGreater(run.stars, 30)
 
